@@ -170,9 +170,11 @@ func TestUnmarshalRejectsUnsupportedVersion(t *testing.T) {
 func TestUnmarshalRequiresSingleDocument(t *testing.T) {
 	doc := string(mustMarshal(t, validSpec()))
 	for name, suffix := range map[string]string{
-		"second object": `{"another":true}`,
-		"second scalar": "null",
-		"garbage":       "extra text",
+		"second object":       `{"another":true}`,
+		"second scalar":       "null",
+		"garbage":             "extra text",
+		"stray close brace":   "}",
+		"stray close bracket": "]",
 	} {
 		t.Run(name, func(t *testing.T) {
 			if _, err := Unmarshal([]byte(doc + suffix)); err == nil {
